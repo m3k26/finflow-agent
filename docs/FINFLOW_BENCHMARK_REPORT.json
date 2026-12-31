@@ -1,0 +1,2257 @@
+{
+  "dataset": "synthetic-v1",
+  "dataset_sha256": "2c4328c44b0e70f5672499db6ca87f9c8232121c26e7778fafc2cf12887fe96e",
+  "git_base": "0bed5c23514b10f200db36fd8fc5b15b9f51a842",
+  "source_sha256": {
+    "backend/scripts/benchmark/finflow_bench/__init__.py": "cd03e08d3994c63a02897889e85e5f61946ab180cdb6c98628ab7d0ddf0cb604",
+    "backend/scripts/benchmark/finflow_bench/corpus_generator.py": "57e12624da7de991c8226667ae2d35b72fe4195d077eaf9c96317b9aecba207c",
+    "backend/scripts/benchmark/finflow_bench/dataset.py": "a4980602e3ae59e14b7fb39b01a65528d8738c9f8b63f5d4ef6af6a1821fe539",
+    "backend/scripts/benchmark/finflow_bench/run_benchmark.py": "24e58b3c6e24b787ff7e1e7a392b5c37565fcb7f5faab5fad30078895e745022",
+    "backend/scripts/benchmark/finflow_bench/test_finflow_bench.py": "145e9cb8025d046688075723339d5aa6cfe919bc5c346bf904b9f7891559e770",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/__init__.py": "1a66eaffe811bdd7927aaacb4666a8e7dc1f139a7a66ead2e6f834e108dcc9a9",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/cache.py": "fe5550b6a6586e868bb56f0e8dde9326b79fb4e8c2110113b4bafe8a432f91a7",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/calculator.py": "080fa1bda023230906dd6238e486faf271b24ff83b3d196871fc850ab48c4604",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/crag.py": "4ac3a45c73320245b994c21b70702fc03539a3456263b19ab7895e38d35021ec",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/domain.py": "ecae2054d3827d81ae3da5c2b9a95585a1b09bf0176dba6926aa81c895dd9e58",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/guardrails.py": "f304471d453952f7cf71905cf43c9f4eb8111b1f32140fb52e443ba9f8b6a729",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/mcp_server.py": "840ad2272edda5611024149fdf894efc923c4a5a8dd742c1d2d55356d2db262f",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/middleware.py": "e33b0caedcd2ded755c435da85ca0d6341f8f23a42ce7b711bf93d743b8a0ccc",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/parsing.py": "c06f2a2e7ef0dbaaeacb077063a153f05701d64f28fd6917a475c3db28a84475",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/plugin.py": "fa22158b80989ea46d05e1f2e333a3f3dd25ef5255c4867f8bbfa4099f5a9b48",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/retrieval.py": "d2c674e2d3aee1bbba0a505c5bd8293a41bb4f43588e5fa857f16bd23cc82ac1",
+    "extensions/deerflow-extension-finflow/deerflow_extension_finflow/telemetry.py": "c31a011356d43e1409990ab0a20e8714969a905d9665b3ae515196bc0778653a"
+  },
+  "python": "3.14.0",
+  "libraries": {
+    "reportlab": "4.4.10",
+    "pypdf": "6.10.2"
+  },
+  "config": {
+    "modes": {
+      "baseline_naive_dense": {
+        "w_sparse": 0,
+        "rerank": false,
+        "use_crag": false,
+        "use_cache": false
+      },
+      "hybrid_parent_child": {
+        "w_sparse": 1,
+        "rerank": false,
+        "use_crag": false,
+        "use_cache": false
+      },
+      "finflow_full": {
+        "w_sparse": 1,
+        "rerank": true,
+        "use_crag": true,
+        "use_cache": true
+      }
+    },
+    "top_k": 5,
+    "candidate_k": 50,
+    "rrf_k": 60,
+    "rows_per_child": 6,
+    "window": 320,
+    "encoder": "LocalFinancialEmbedder/384",
+    "clock": "perf_counter_ns",
+    "prompt": null,
+    "seed": null
+  },
+  "manifest": {
+    "NebulaCompute-2023.md": "71c64b68a30747c3c1e03e117c7ba2182ae81419e74fa1c92fb7281a12b33329",
+    "NebulaCompute-2023.pdf": "c8375aa3d4cddaf3312b64e6a94339a7d7a716b2fbf630a693f8ac52913f1cc5",
+    "NebulaCompute-2024.md": "227afe92772fd727111fd243bba546c074fe04d90cd8d481cf6890796fa03453",
+    "NebulaCompute-2024.pdf": "e51a0df0be1dffd9bcaaef816dde3df93052795bd1d5ac7b4aa2d7bf3690c2ff",
+    "NebulaCompute-2025.md": "5c1054546bb59934d3dfea0ae86dbece09a56aebb10a5f52e6548e405ed9ba9b",
+    "NebulaCompute-2025.pdf": "698e9b588b98b505908872a88557b309a88fa611a8ae7301b5989b2956114756",
+    "VoyageEnergy-2023.md": "29515e2684902f84bb7c4777d267c82bfd163ac09f0e005f82bef5007a7f03c3",
+    "VoyageEnergy-2023.pdf": "28a0f90c52298af1c76c864c840bbb0bb6bfab8bc4da7f14ac38ed6d14305685",
+    "VoyageEnergy-2024.md": "261b88d5b49023fc8465c75a7a7b6fd4b472cc3c1a42cbaba3c37b37166dbc48",
+    "VoyageEnergy-2024.pdf": "fcd9ecd46d24eac898e4906952ebc413f3d916aa8ea14c5d95e7e169a93b565e",
+    "VoyageEnergy-2025.md": "6422c1f2e372aa07f09af8a2ec703a0a78ce92e4c1bc83b387a92e7502b331de",
+    "VoyageEnergy-2025.pdf": "3829a7c56b079ac1f4b8bc9e23c0569fe7a6b706d23c5766e53a61486ed938bd",
+    "ApexRobotics-2023.md": "7429e3c573ef5fc6097ab5b230481bc3a95d1c344ef01252dd908af0da6065f2",
+    "ApexRobotics-2023.pdf": "4f41aac79a57e864e522b337c235ae9eb08c57f46c5c635b726176a73c5d15d5",
+    "ApexRobotics-2024.md": "77abbed3dfb5660ecf39673e76b959eae97af9cd42c580a0c4de587aa617f53a",
+    "ApexRobotics-2024.pdf": "5a7dca6735040d1f157f3da80813acb02c281a9eccf2b1e9b5299efc9dc3b607",
+    "ApexRobotics-2025.md": "87d4a3d0e2cfb8f5cbbbf9984546bb82a93c40ca17748ede31e80a007bf652ff",
+    "ApexRobotics-2025.pdf": "41896a0b134536dfb6c958c67ce48bfdcaa4846a5f89a4202a60a5be08b93d3a"
+  },
+  "results": {
+    "baseline_naive_dense": {
+      "metrics": {
+        "Recall@3": 0.3333333333333333,
+        "Recall@5": 0.5023148148148148,
+        "MRR": 0.3824074074074074,
+        "NDCG@5": 0.3897139693863925,
+        "MultiHopCompleteness": 0.25,
+        "NumericalVerificationAccuracy": 0,
+        "TableHeaderRetentionRate": 0.4090909090909091,
+        "AvgSearchLatencyMs": 6.380102777777778,
+        "AvgCacheHitLatencyMs": null
+      },
+      "table_chunks": 66,
+      "cache_hits": 0,
+      "cases": [
+        {
+          "id": "A01",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 1.0,
+            "MRR": 0.2,
+            "NDCG@5": 0.38685280723454163
+          }
+        },
+        {
+          "id": "A02",
+          "gains": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 0.3333333333333333,
+            "NDCG@5": 0.5
+          }
+        },
+        {
+          "id": "A03",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "A04",
+          "gains": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 1.0,
+            "MRR": 0.25,
+            "NDCG@5": 0.43067655807339306
+          }
+        },
+        {
+          "id": "A05",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "A06",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "A07",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "A08",
+          "gains": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 0.5,
+            "NDCG@5": 0.6309297535714575
+          }
+        },
+        {
+          "id": "A09",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "A10",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "A11",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "A12",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0
+          }
+        },
+        {
+          "id": "B01",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B02",
+          "gains": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.3333333333333333,
+            "Recall@5": 0.6666666666666666,
+            "MRR": 0.3333333333333333,
+            "NDCG@5": 0.4367467095119258,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B03",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B04",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B05",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B06",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.3333333333333333,
+            "Recall@5": 0.6666666666666666,
+            "MRR": 1.0,
+            "NDCG@5": 0.6508205185601091,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B07",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.6666666666666666,
+            "Recall@5": 0.6666666666666666,
+            "MRR": 1.0,
+            "NDCG@5": 0.7653606369886217,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B08",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B09",
+          "gains": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 0.6666666666666666,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 0.9674679834891693,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B10",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B11",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.3333333333333333,
+            "MRR": 0.2,
+            "NDCG@5": 0.18154179253735267,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B12",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "C01",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C02",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C03",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C04",
+          "gains": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 1.0,
+            "MRR": 0.25,
+            "NDCG@5": 0.43067655807339306,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C05",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C06",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C07",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C08",
+          "gains": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 0.5,
+            "NDCG@5": 0.6309297535714575,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C09",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 0.5,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 0.8503449055347546,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C10",
+          "gains": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 0.5,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 0.8772153153380493,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C11",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.75,
+            "MRR": 0.2,
+            "NDCG@5": 0.2901396054259062,
+            "NumericalVerificationAccuracy": 0
+          }
+        },
+        {
+          "id": "C12",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 0,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.0,
+            "MRR": 0,
+            "NDCG@5": 0.0,
+            "NumericalVerificationAccuracy": 0
+          }
+        }
+      ]
+    },
+    "hybrid_parent_child": {
+      "metrics": {
+        "Recall@3": 0.8425925925925926,
+        "Recall@5": 0.9629629629629629,
+        "MRR": 0.8736111111111111,
+        "NDCG@5": 0.8827700597163057,
+        "MultiHopCompleteness": 0.75,
+        "NumericalVerificationAccuracy": 1,
+        "TableHeaderRetentionRate": 1,
+        "AvgSearchLatencyMs": 13.62935,
+        "AvgCacheHitLatencyMs": null
+      },
+      "table_chunks": 90,
+      "cache_hits": 0,
+      "cases": [
+        {
+          "id": "A01",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A02",
+          "gains": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 0.5,
+            "NDCG@5": 0.6309297535714575
+          }
+        },
+        {
+          "id": "A03",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A04",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A05",
+          "gains": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 1.0,
+            "MRR": 0.25,
+            "NDCG@5": 0.43067655807339306
+          }
+        },
+        {
+          "id": "A06",
+          "gains": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 1.0,
+            "MRR": 0.25,
+            "NDCG@5": 0.43067655807339306
+          }
+        },
+        {
+          "id": "A07",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A08",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A09",
+          "gains": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 0.5,
+            "NDCG@5": 0.6309297535714575
+          }
+        },
+        {
+          "id": "A10",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A11",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A12",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "B01",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B02",
+          "gains": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.6666666666666666,
+            "MRR": 0.25,
+            "NDCG@5": 0.38364913903790027,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B03",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B04",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B05",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B06",
+          "gains": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 0.0,
+            "Recall@5": 0.3333333333333333,
+            "MRR": 0.2,
+            "NDCG@5": 0.18154179253735267,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B07",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B08",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B09",
+          "gains": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 0.6666666666666666,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 0.9674679834891693,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B10",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 0.6666666666666666,
+            "Recall@5": 0.6666666666666666,
+            "MRR": 1.0,
+            "NDCG@5": 0.7653606369886217,
+            "MultiHopCompleteness": 0
+          }
+        },
+        {
+          "id": "B11",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B12",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "C01",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C02",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C03",
+          "gains": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 4,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C04",
+          "gains": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C05",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C06",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C07",
+          "gains": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 4,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C08",
+          "gains": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C09",
+          "gains": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 0.5,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 0.8772153153380493,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C10",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 0.5,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 0.8503449055347546,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C11",
+          "gains": [
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 4,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 0.5,
+            "NDCG@5": 0.6309297535714575,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C12",
+          "gains": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 0,
+          "quality": null,
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        }
+      ]
+    },
+    "finflow_full": {
+      "metrics": {
+        "Recall@3": 1.0,
+        "Recall@5": 1.0,
+        "MRR": 1.0,
+        "NDCG@5": 1.0,
+        "MultiHopCompleteness": 1,
+        "NumericalVerificationAccuracy": 1,
+        "TableHeaderRetentionRate": 1,
+        "AvgSearchLatencyMs": 31.05784166666667,
+        "AvgCacheHitLatencyMs": 1.8231166666666667
+      },
+      "table_chunks": 90,
+      "cache_hits": 36,
+      "cases": [
+        {
+          "id": "A01",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A02",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A03",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A04",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A05",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A06",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A07",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A08",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A09",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A10",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A11",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "A12",
+          "gains": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 1,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          }
+        },
+        {
+          "id": "B01",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B02",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B03",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B04",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B05",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B06",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B07",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B08",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B09",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B10",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B11",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "B12",
+          "gains": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "subqueries": 3,
+          "quality": "CORRECT",
+          "grounded_inputs": 3,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "MultiHopCompleteness": 1
+          }
+        },
+        {
+          "id": "C01",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 2,
+          "quality": "CORRECT",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C02",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 2,
+          "quality": "CORRECT",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C03",
+          "gains": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 9,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 4,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C04",
+          "gains": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 5,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C05",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 2,
+          "quality": "CORRECT",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C06",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 2,
+          "quality": "CORRECT",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C07",
+          "gains": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 9,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 4,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C08",
+          "gains": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 5,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C09",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 2,
+          "quality": "CORRECT",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C10",
+          "gains": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 2,
+          "quality": "CORRECT",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C11",
+          "gains": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 9,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 4,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        },
+        {
+          "id": "C12",
+          "gains": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "subqueries": 5,
+          "quality": "AMBIGUOUS",
+          "grounded_inputs": 2,
+          "scores": {
+            "Recall@3": 1.0,
+            "Recall@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0,
+            "NumericalVerificationAccuracy": 1
+          }
+        }
+      ]
+    }
+  }
+}

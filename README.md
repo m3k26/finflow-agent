@@ -1,3 +1,35 @@
+# 📈 FinFlow — 智能投研多智能体与表格混合 RAG 深度分析系统
+
+> 基于 [bytedance/deer-flow](https://github.com/bytedance/deer-flow) (MIT License) 深度二次开发的金融财报投研 Agent 与混合检索增强系统。
+>
+> 📖 **[完整中文架构文档、面试设计解析与本地复现指南 (FINFLOW_GUIDE_CN.md)](./FINFLOW_GUIDE_CN.md)** · 📊 **[36 题多公司跨年财报离线消融评测报告](./docs/FINFLOW_BENCHMARK_REPORT.md)** · ⚙️ **[插件与 MCP 接入指南](./docs/guide/finflow.md)**
+
+### 核心工程特性（FinFlow Secondary Development Highlights）
+
+- **跨页财报表格父子块解析 (`parsing.py`)**：支持多页 PDF (`pypdf`) 与 Markdown 财报解析，自动识别跨页续表并向每个子块注入**表标题、金额单位（万/百万/亿元）与列头**，表头与单位保留率从固定窗口切片的 **40.91% 提升至 100%**。
+- **双路混合检索与金融交叉重排 (`retrieval.py`)**：定制金融分词器（保留股票代码、会计期间与财务科目），基于 `SQLite` 实现 `Okapi BM25 + 384维 Dense 向量 + RRF (k=60)` 融合、父块上下文展开与金融实体/期间交叉重排。
+- **CRAG 多跳查询路由 (`crag.py`)**：自动评估检索覆盖度（`CORRECT` / `AMBIGUOUS` / `INCORRECT`），针对跨年度、跨公司对比查询自动拆解「公司 × 财年 × 指标」子查询二次补查，多跳证据集齐率从 **25% 提升至 100%**；缺证时强制注入拒答提示。
+- **确定性财务计算与防幻觉护栏 (`calculator.py` / `guardrails.py`)**：基于 `Decimal` 实现 `YoY`、`CAGR`、杜邦 `ROE`、自由现金流等 8 类指标与多级单位对齐，结合逐句引用数字容差校验器与工具重复调用熔断中间件（2 次预警、3 次短路）。
+- **会计期间强隔离语义缓存 (`cache.py`)**：将股票主体与会计期间作为语义缓存硬分区键，杜绝同公司跨年份高相似度查询缓存串扰，绑定语料版本号自动失效，缓存命中延迟压降至 **1.82 ms**。
+- **双模式无缝接入 (`mcp_server.py` / `plugin.py`)**：同时提供标准 JSON-RPC 2.0 `stdio MCP` 服务（支持关键词优先级路由）与 `deerflow_extension_api` 原生插件 + FastAPI 路由。
+
+### 离线消融基准实测结果（18 份多页合成财报 · 36 道黄金测试题）
+
+| 指标 | `baseline_naive_dense` | `hybrid_parent_child` | `finflow_full` |
+| --- | ---: | ---: | ---: |
+| **Recall@3** | 0.333333 | 0.842593 | **1.000000** |
+| **Recall@5** | 0.502315 | 0.962963 | **1.000000** |
+| **MRR** | 0.382407 | 0.873611 | **1.000000** |
+| **NDCG@5** | 0.389714 | 0.882770 | **1.000000** |
+| **表头与单位保留率** | 40.91% | 100.00% | **100.00%** |
+| **多跳证据集齐率** | 25.00% | 75.00% | **100.00%** |
+| **平均检索延迟 / 缓存命中延迟** | 6.38 ms / — | 13.63 ms / — | 31.06 ms / **1.82 ms** |
+
+---
+
+<details>
+<summary><b>⬇️ 点击展开上游底座说明 (Upstream Base: DeerFlow 2.0 Documentation)</b></summary>
+
 English | [中文](README_zh.md) | [日本語](README_ja.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Português](README_pt.md) | [한국어](README_ko.md)
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
@@ -193,3 +225,5 @@ Your unwavering commitment and expertise have been the driving force behind Deer
 ## Star History
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=bytedance/deer-flow&type=Date)](https://star-history.dera.page/#bytedance/deer-flow&Date)
+
+</details>

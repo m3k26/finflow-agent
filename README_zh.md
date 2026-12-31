@@ -1,3 +1,7 @@
+> **FinFlow 智能投研多智能体与混合 RAG 二次开发版**
+>
+> [中文项目指南与本地启动](./FINFLOW_GUIDE_CN.md) · [36 道合成财报题的离线基准报告](./docs/FINFLOW_BENCHMARK_REPORT.md)
+
 # 🦌 DeerFlow - 2.0
 
 [English](./README.md) | 中文 | [日本語](./README_ja.md) | [Français](./README_fr.md) | [Русский](./README_ru.md) | [Português](./README_pt.md) | [한국어](./README_ko.md)

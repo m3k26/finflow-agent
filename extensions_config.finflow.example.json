@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "finflow-mcp": {
+      "enabled": true,
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "deerflow_extension_finflow.mcp_server", "--db-path", "finflow.sqlite"],
+      "tool_name_prefix": false,
+      "description": "Search financial reports, calculate metrics and verify citations.",
+      "routing": {
+        "mode": "prefer",
+        "priority": 100,
+        "keywords": ["财报", "年报", "营收", "毛利率", "净利润", "现金流", "同比", "ROE", "资产负债表", "financial", "revenue", "margin"]
+      }
+    }
+  }
+}

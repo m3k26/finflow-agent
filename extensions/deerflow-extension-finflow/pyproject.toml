@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deerflow-extension-finflow"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pypdf>=5"]
+
+[project.optional-dependencies]
+redis = ["redis>=5"]
+remote = ["httpx>=0.27"]
+test = ["reportlab>=4", "PyYAML>=6"]
+
+[tool.setuptools]
+packages = ["deerflow_extension_finflow"]
+
+[tool.setuptools.package-data]
+deerflow_extension_finflow = ["deerflow-extension.json"]
+
+[project.entry-points."deerflow.extensions"]
+finflow = "deerflow_extension_finflow:install"

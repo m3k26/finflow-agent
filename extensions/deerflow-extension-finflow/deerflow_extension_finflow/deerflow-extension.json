@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "finflow.research",
+  "category": "knowledge",
+  "icon": "file-search",
+  "locales": {
+    "en-US": {
+      "title": "FinFlow financial research",
+      "description": "Search statements, calculate metrics and check numerical citations.",
+      "usage": [{"title": "Index a report", "description": "Use finflow_ingest_report and search with finflow_hybrid_search."}]
+    },
+    "zh-CN": {
+      "title": "FinFlow 财报研究",
+      "description": "检索财报，计算财务指标并核验数字引用。",
+      "usage": [{"title": "导入财报", "description": "使用 finflow_ingest_report 导入报告，再用 finflow_hybrid_search 检索。"}]
+    }
+  }
+}
